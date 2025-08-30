@@ -19,6 +19,10 @@ def wait_until_gpu_drops_below_temp(temp: int | float | str | None = None, inter
     """Wait until the GPU temperature drops below a specified threshold."""
     if temp is None:
         temp = os.path.join(os.path.dirname(__file__), 'config.json')
+        if not os.path.exists(temp):
+            # Create the config file with default value
+            with open(temp, 'w') as f:
+                json.dump({'max_temp': 100}, f)
     if isinstance(temp, str):
         try:
             with open(temp, 'r') as f:
